@@ -1,5 +1,5 @@
 import fs from 'node:fs/promises';
-import path from 'path';
+import path from 'node:path';
 import {NormalizedOutputOptions, OutputBundle, OutputChunk, Plugin} from 'rollup';
 
 /*
@@ -39,7 +39,7 @@ export function notifyBrowser(): Plugin {
             }
 
             await fetch('http://localhost:35729/reload');
-        }
+        },
     };
 
     return plugin;
@@ -52,9 +52,8 @@ export function notifyBrowser(): Plugin {
 export function finalizeBundles(): Plugin {
 
     const plugin: Plugin = {
-
         name: 'finalize-bundles',
-        generateBundle(options: NormalizedOutputOptions, bundle: OutputBundle): void {
+        generateBundle(_options: NormalizedOutputOptions, bundle: OutputBundle): void {
 
             for (const file of Object.values(bundle)) {
 

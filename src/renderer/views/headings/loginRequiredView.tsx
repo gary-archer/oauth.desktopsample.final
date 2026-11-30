@@ -29,7 +29,6 @@ export function LoginRequiredView(props: LoginRequiredViewProps): JSX.Element {
         props.eventBus.detach(UIEventNames.LoginStarted, onLoginStarted);
     }
 
-    /* eslint-disable @typescript-eslint/no-unused-vars */
     function onLoginStarted(_event: LoginStartedEvent) {
         setIsSigningIn(true);
     }

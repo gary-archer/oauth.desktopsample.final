@@ -1,6 +1,6 @@
 import express, {Request, Response} from 'express';
 import http from 'http';
-import {WebSocketServer, WebSocket} from 'ws';
+import {WebSocket, WebSocketServer} from 'ws';
 
 /*
  * Create the Express host, to listen on the standard live reload port
@@ -14,7 +14,7 @@ const app = express();
 const server = http.createServer(app);
 const wss = new WebSocketServer({
     server,
-    path: '/reload'
+    path: '/reload',
 });
 
 /*

@@ -294,7 +294,8 @@ class Main {
             app.setAsDefaultProtocolClient(
                 this.configuration.app.protocolScheme,
                 process.execPath,
-                [app.getAppPath()]);
+                [app.getAppPath()],
+            );
 
         } else if (process.platform === 'darwin') {
 

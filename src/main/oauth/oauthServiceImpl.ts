@@ -22,7 +22,6 @@ import {TokenStorage} from './tokenStorage';
 /*
  * The entry point class for OAuth related requests in the main process
  */
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
 export class OAuthServiceImpl implements OAuthService {
 
     private readonly configuration: OAuthConfiguration;

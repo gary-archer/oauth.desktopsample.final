@@ -4,7 +4,7 @@ import json from '@rollup/plugin-json';
 import replace from '@rollup/plugin-replace';
 import terser from '@rollup/plugin-terser';
 import {builtinModules} from 'module';
-import path from 'path';
+import path from 'node:path';
 import {defineConfig, RollupOptions} from 'rollup';
 import esbuild from 'rollup-plugin-esbuild';
 import {copyFiles} from '../plugins.js';

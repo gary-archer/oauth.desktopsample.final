@@ -15,7 +15,7 @@ const rollupRenderer = spawn(
             NODE_OPTIONS: '--import tsx',
             BUILD: 'debug',
         },
-    }
+    },
 );
 
 /*
@@ -28,7 +28,7 @@ const server = spawn(
     {
         stdio: 'inherit',
         shell: process.platform === 'win32',
-    }
+    },
 );
 
 /*

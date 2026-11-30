@@ -30,19 +30,20 @@ export class LogoutRequestHandler {
      */
     public async execute(): Promise<void> {
 
-        /* eslint-disable no-async-promise-executor */
-        return new Promise(async (resolve) => {
-
-            // Create a callback to wait for completion
-            /* eslint-disable @typescript-eslint/no-unused-vars */
-            this.eventEmitter.once('LOGOUT_COMPLETE', (args: URLSearchParams) => {
+        // Create a callback to wait for completion
+        const completion = new Promise<void>((resolve) => {
+            this.eventEmitter.once('LOGOUT_COMPLETE', () => {
                 resolve();
             });
-
-            // First build the logout URL
-            const logoutUrl = this.buildLogoutUrl();
-            await open(logoutUrl);
         });
+
+        const logoutUrl = this.buildLogoutUrl();
+
+        // Opem the logout URL
+        await open(logoutUrl);
+
+        // Then resolve the promise
+        await completion;
     }
 
     /*
