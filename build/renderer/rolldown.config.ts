@@ -25,12 +25,14 @@ const options: RolldownOptions = {
         },
     },
 
+    tsconfig: './tsconfig-renderer.json',
     input: './src/renderer.tsx',
     output: {
 
         // Output ECMAScript modules
         dir: outputFolder,
         format: 'esm',
+        minify: !isDevelopment,
 
         // Define chunks names for the entry point app chunk, and any initial chunks referenced in index.html
         entryFileNames: 'app.bundle.js',

@@ -18,6 +18,7 @@ const options: RolldownOptions = {
         },
     },
 
+    tsconfig: './tsconfig-main.json',
     input: './src/main.ts',
     output: {
 
