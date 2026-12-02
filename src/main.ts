@@ -139,6 +139,7 @@ class Main {
             'app.css',
             'vendor.bundle.js',
             'app.bundle.js',
+            'rolldown-runtime.bundle.js',
         ]);
 
         if (IS_DEBUG) {

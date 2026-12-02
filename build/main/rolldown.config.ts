@@ -1,19 +1,22 @@
-import commonjs from '@rollup/plugin-commonjs';
-import {nodeResolve} from '@rollup/plugin-node-resolve';
-import json from '@rollup/plugin-json';
-import replace from '@rollup/plugin-replace';
-import terser from '@rollup/plugin-terser';
 import {builtinModules} from 'module';
 import path from 'node:path';
-import {defineConfig, RollupOptions} from 'rollup';
-import esbuild from 'rollup-plugin-esbuild';
+import {defineConfig, RolldownOptions} from 'rolldown';
 import {copyFiles} from '../plugins.js';
 
 // Set base values and use an environment variable to distinguish between development v production builds
 const isDevelopment = process.env.BUILD === 'debug';
 const outputFolder = 'dist';
 
-const options: RollupOptions = {
+const options: RolldownOptions = {
+
+    platform: 'node',
+
+    transform: {
+        target: 'es2025',
+        define: {
+            IS_DEBUG: JSON.stringify(isDevelopment),
+        },
+    },
 
     input: './src/main.ts',
     output: {
@@ -21,6 +24,9 @@ const options: RollupOptions = {
         // Output ECMAScript modules
         dir: outputFolder,
         format: 'esm',
+        minify: !isDevelopment,
+
+        // Define the chunk name for the main process
         entryFileNames: 'main.bundle.js',
 
         // Enable source maps and use correct paths to support debugging
@@ -47,39 +53,12 @@ const options: RollupOptions = {
 
     plugins: [
 
-        // Use Node.js resolution for node_modules
-        nodeResolve({
-            preferBuiltins: true,
-        }),
-
-        // Convert any commonjs libraries from the node_modules folder to ECMAScript
-        commonjs(),
-
-        // Prevent errors with the ajv module, which imports JSON, which rollup would otherwise interpret as JavaScript
-        json(),
-
-        // Set IS_DEBUG to true in development mode
-        replace({
-            'IS_DEBUG': JSON.stringify(isDevelopment),
-            preventAssignment: true,
-        }),
-
-        // Use esbuild as an up to date plugin for building typescript code
-        esbuild({
-            tsconfig: './tsconfig-main.json',
-            target: 'es2022',
-            platform: 'node',
-        }),
-
         // Copy required files to the dist folder
         copyFiles(outputFolder, [
             'desktop.config.json',
             'src/preload.js',
             'package.json',
         ]),
-
-        // Minimize release bundles
-        ...(isDevelopment ? [] : [ terser() ]),
     ],
 };
 

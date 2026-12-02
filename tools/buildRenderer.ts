@@ -1,18 +1,17 @@
 import {spawn} from 'child_process';
 
 /*
- * Run the rollup bundler to build the renderer side of the app
+ * Run the rolldown bundler to build the renderer side of the app
  */
-console.log('Running rollup renderer build ...');
-const rollupRenderer = spawn(
-    'rollup',
-    ['--config', 'build/renderer/rollup.config.ts', '--watch'],
+console.log('Running rolldown renderer build ...');
+const rolldownRenderer = spawn(
+    'rolldown',
+    ['--config', 'build/renderer/rolldown.config.ts', '--watch'],
     {
         stdio: 'inherit',
         shell: process.platform === 'win32',
         env: {
             ...process.env,
-            NODE_OPTIONS: '--import tsx',
             BUILD: 'debug',
         },
     },
@@ -35,7 +34,7 @@ const server = spawn(
  * Handle shutdown
  */
 function shutdown() {
-    rollupRenderer.kill();
+    rolldownRenderer.kill();
     server.kill();
     process.exit();
 }

@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import {NormalizedOutputOptions, OutputBundle, OutputChunk, Plugin} from 'rollup';
+import {NormalizedOutputOptions, OutputBundle, OutputChunk, Plugin} from 'rolldown';
 
 /*
  * A simple file copy plugin
@@ -10,7 +10,6 @@ export function copyFiles(outputDir: string, files: string[]): Plugin {
     return {
         name: 'copy-files',
         writeBundle: {
-            sequential: true,
             async handler() {
 
                 for (const file of files) {

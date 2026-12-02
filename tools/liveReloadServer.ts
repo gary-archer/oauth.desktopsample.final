@@ -18,7 +18,7 @@ const wss = new WebSocketServer({
 });
 
 /*
- * Add a reload endpoint that rollup builds call, which notifies the renderer process to reload itself
+ * Add a reload endpoint that rolldown builds call, which notifies the renderer process to reload itself
  */
 app.get('/reload', (request: Request, response: Response) => {
 

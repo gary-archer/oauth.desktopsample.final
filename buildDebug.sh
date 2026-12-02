@@ -9,8 +9,8 @@ cd "$(dirname "${BASH_SOURCE[0]}")"
 #
 # Build the main side of the Electron app
 #
-echo 'Running rollup main build ...'
-NODE_OPTIONS='--import tsx' BUILD='debug' npx rollup --config build/main/rollup.config.ts
+echo 'Running rolldown main build ...'
+BUILD='debug' npx rolldown --config build/main/rolldown.config.ts
 if [ $? -ne 0 ]; then
   echo 'Problem encountered building the main side of the desktop app'
   read -n 1

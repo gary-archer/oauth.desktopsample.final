@@ -1,12 +1,7 @@
-import commonjs from '@rollup/plugin-commonjs';
-import {nodeResolve} from '@rollup/plugin-node-resolve';
-import replace from '@rollup/plugin-replace';
-import terser from '@rollup/plugin-terser';
 import tailwind from '@tailwindcss/postcss';
 import cssnano from 'cssnano';
 import path from 'node:path';
-import {defineConfig, RollupOptions} from 'rollup';
-import esbuild from 'rollup-plugin-esbuild';
+import {defineConfig, RolldownOptions} from 'rolldown';
 import postcss from 'rollup-plugin-postcss';
 import {copyFiles, finalizeBundles, notifyBrowser} from '../plugins.js';
 
@@ -14,7 +9,21 @@ import {copyFiles, finalizeBundles, notifyBrowser} from '../plugins.js';
 const isDevelopment = process.env.BUILD === 'debug';
 const outputFolder = 'dist';
 
-const options: RollupOptions = {
+const options: RolldownOptions = {
+
+    platform: 'browser',
+
+    // Prevents Rolldown from throwing UNSUPPORTED_FEATURE on .css imports
+    moduleTypes: {
+        '.css': 'js',
+    },
+
+    transform: {
+        target: 'es2020',
+        define: {
+            IS_DEBUG: JSON.stringify(isDevelopment),
+        },
+    },
 
     input: './src/renderer.tsx',
     output: {
@@ -53,36 +62,10 @@ const options: RollupOptions = {
             return;
         }
 
-        if (warning.code === 'CIRCULAR_DEPENDENCY' && warning.message.includes('react-router')) {
-            return;
-        }
-
         warn(warning);
     },
 
     plugins: [
-
-        // Use browser resolution for node_modules
-        nodeResolve({
-            browser: true,
-        }),
-
-        // Convert any commonjs libraries from the node_modules folder to ECMAScript
-        commonjs(),
-
-        // React requires the NODE_ENV value and we set IS_DEBUG to true in development mode
-        replace({
-            'process.env.NODE_ENV': JSON.stringify('production'),
-            'IS_DEBUG': JSON.stringify(isDevelopment),
-            preventAssignment: true,
-        }),
-
-        // Use esbuild as an up to date plugin for building typescript code
-        esbuild({
-            tsconfig: './tsconfig.json',
-            target: 'es2020',
-            jsx: 'automatic',
-        }),
 
         // Copy these static files to the output folder when a build completes
         copyFiles(outputFolder, [
@@ -114,7 +97,6 @@ const options: RollupOptions = {
             }),
 
             // Minimize release bundles and remove source map references from them
-            terser(),
             finalizeBundles(),
         ]),
     ],
