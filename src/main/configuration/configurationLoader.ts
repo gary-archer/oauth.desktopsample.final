@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import {Configuration} from './configuration';
+import type {Configuration} from './configuration';
 
 /*
  * A helper class to load configuration data

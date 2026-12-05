@@ -1,4 +1,4 @@
-import {CompanyTransactions} from '../../../shared/api/companyTransactions';
+import type {CompanyTransactions} from '../../../shared/api/companyTransactions';
 import {UIError} from '../../../shared/errors/uiError';
 
 /*

@@ -1,5 +1,5 @@
-import {ApiUserInfo} from '../../../shared/api/apiUserInfo';
-import {OAuthUserInfo} from '../../../shared/api/oauthUserInfo';
+import type {ApiUserInfo} from '../../../shared/api/apiUserInfo';
+import type {OAuthUserInfo} from '../../../shared/api/oauthUserInfo';
 import {UIError} from '../../../shared/errors/uiError';
 
 /*

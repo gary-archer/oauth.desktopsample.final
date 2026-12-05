@@ -1,16 +1,16 @@
-import {JSX, useEffect, useSyncExternalStore} from 'react';
+import {type JSX, useEffect, useSyncExternalStore} from 'react';
 import {useLocation, useParams} from 'react-router';
-import {GetOptions} from '../../../shared/api/getOptions';
-import {Transaction} from '../../../shared/api/transaction';
+import type {GetOptions} from '../../../shared/api/getOptions';
+import type {Transaction} from '../../../shared/api/transaction';
 import {ErrorCodes} from '../../../shared/errors/errorCodes';
 import {ErrorSummaryView} from '../errors/errorSummaryView';
-import {ErrorSummaryViewProps} from '../errors/errorSummaryViewProps';
+import type {ErrorSummaryViewProps} from '../errors/errorSummaryViewProps';
 import {ApiRequestsEvent} from '../events/apiRequestsEvent';
 import {NavigatedEvent} from '../events/navigatedEvent';
 import {ReloadDataEvent} from '../events/reloadDataEvent';
 import {UIEventNames} from '../events/uiEventNames';
 import {CurrentLocation} from '../utilities/currentLocation';
-import {TransactionsViewProps} from './transactionsViewProps';
+import type {TransactionsViewProps} from './transactionsViewProps';
 
 /*
  * Render the transactions view

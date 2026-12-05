@@ -1,7 +1,7 @@
 import {app, BrowserWindow, net, protocol, session} from 'electron';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {Configuration} from './main/configuration/configuration';
+import type {Configuration} from './main/configuration/configuration';
 import {ConfigurationLoader} from './main/configuration/configurationLoader';
 import {IpcMainEvents} from './main/ipcMainEvents';
 import {ErrorFactory} from './shared/errors/errorFactory';

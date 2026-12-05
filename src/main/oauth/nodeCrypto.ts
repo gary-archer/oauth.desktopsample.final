@@ -1,4 +1,4 @@
-import {Crypto} from '@openid/appauth';
+import type {Crypto} from '@openid/appauth';
 import {createHash, randomBytes} from 'node:crypto';
 
 /*

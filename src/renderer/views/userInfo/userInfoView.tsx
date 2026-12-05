@@ -1,12 +1,12 @@
-import {JSX, useEffect, useSyncExternalStore} from 'react';
-import {GetOptions} from '../../../shared/api/getOptions';
+import {type JSX, useEffect, useSyncExternalStore} from 'react';
+import type {GetOptions} from '../../../shared/api/getOptions';
 import {ErrorCodes} from '../../../shared/errors/errorCodes';
 import {ErrorSummaryView} from '../errors/errorSummaryView';
-import {ErrorSummaryViewProps} from '../errors/errorSummaryViewProps';
+import type {ErrorSummaryViewProps} from '../errors/errorSummaryViewProps';
 import {NavigatedEvent} from '../events/navigatedEvent';
 import {ReloadDataEvent} from '../events/reloadDataEvent';
 import {UIEventNames} from '../events/uiEventNames';
-import {UserInfoViewProps} from './userInfoViewProps';
+import type {UserInfoViewProps} from './userInfoViewProps';
 
 /*
  * A simple component to render the logged in user

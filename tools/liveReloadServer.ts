@@ -1,4 +1,4 @@
-import express, {Request, Response} from 'express';
+import express, {type Request, type Response} from 'express';
 import http from 'http';
 import {WebSocket, WebSocketServer} from 'ws';
 

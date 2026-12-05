@@ -1,6 +1,6 @@
 import {IpcRendererEvents} from '../ipcRendererEvents';
 import {ConcurrentActionHandler} from '../utilities/concurrentActionHandler';
-import {OAuthClient} from './oauthClient';
+import type {OAuthClient} from './oauthClient';
 
 /*
  * The entry point class for OAuth related requests in the renderer process

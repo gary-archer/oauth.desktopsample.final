@@ -1,6 +1,6 @@
 import {builtinModules} from 'module';
 import path from 'node:path';
-import {defineConfig, RolldownOptions} from 'rolldown';
+import {defineConfig, type RolldownOptions} from 'rolldown';
 import {copyFiles} from '../plugins.js';
 
 // Set base values and use an environment variable to distinguish between development v production builds
