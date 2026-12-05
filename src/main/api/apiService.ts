@@ -1,12 +1,12 @@
-import {fetch, HeadersInit, RequestInit} from 'undici';
-import {ApiUserInfo} from '../../shared/api/apiUserInfo';
-import {Company} from '../../shared/api/company';
-import {CompanyTransactions} from '../../shared/api/companyTransactions';
-import {GetOptions} from '../../shared/api/getOptions';
-import {OAuthUserInfo} from '../../shared/api/oauthUserInfo';
+import {fetch, type HeadersInit, type RequestInit} from 'undici';
+import type {ApiUserInfo} from '../../shared/api/apiUserInfo';
+import type {Company} from '../../shared/api/company';
+import type {CompanyTransactions} from '../../shared/api/companyTransactions';
+import type {GetOptions} from '../../shared/api/getOptions';
+import type {OAuthUserInfo} from '../../shared/api/oauthUserInfo';
 import {ErrorFactory} from '../../shared/errors/errorFactory';
-import {Configuration} from '../configuration/configuration';
-import {OAuthService} from '../oauth/oauthService';
+import type {Configuration} from '../configuration/configuration';
+import type {OAuthService} from '../oauth/oauthService';
 import {HttpProxy} from '../utilities/httpProxy';
 
 /*

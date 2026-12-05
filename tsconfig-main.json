@@ -5,6 +5,7 @@
     "lib": ["es2025"],
     "module": "esnext",
     "moduleResolution": "bundler",
+    "verbatimModuleSyntax": true,
     "outDir": "dist",
     "sourceMap": true,
     "rootDir": "src",

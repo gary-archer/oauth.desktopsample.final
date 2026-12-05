@@ -2,14 +2,14 @@ import {
     AuthorizationError,
     AuthorizationRequest,
     AuthorizationRequestHandler,
-    AuthorizationRequestResponse,
+    type AuthorizationRequestResponse,
     AuthorizationResponse,
     AuthorizationServiceConfiguration,
     BasicQueryStringUtils} from '@openid/appauth';
 import EventEmitter from 'node:events';
 import open from 'open';
 import {ErrorFactory} from '../../shared/errors/errorFactory';
-import {OAuthConfiguration} from '../configuration/oauthConfiguration';
+import type {OAuthConfiguration} from '../configuration/oauthConfiguration';
 import {LoginState} from './loginState';
 import {NodeCrypto} from './nodeCrypto';
 

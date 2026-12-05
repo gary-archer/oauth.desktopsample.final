@@ -1,8 +1,8 @@
-import {JSX, useEffect, useState} from 'react';
+import {type JSX, useEffect, useState} from 'react';
 import {NavigatedEvent} from '../events/navigatedEvent';
 import {UIEventNames} from '../events/uiEventNames';
 import {ApiRequestsEvent} from '../events/apiRequestsEvent';
-import {HeaderButtonsViewProps} from './headerButtonsViewProps';
+import type {HeaderButtonsViewProps} from './headerButtonsViewProps';
 
 /*
  * Render the header buttons

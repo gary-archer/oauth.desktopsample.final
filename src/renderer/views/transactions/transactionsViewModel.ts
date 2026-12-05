@@ -1,10 +1,10 @@
 import EventBus from 'js-event-bus';
-import {GetOptions} from '../../../shared/api/getOptions';
+import type {GetOptions} from '../../../shared/api/getOptions';
 import {UIError} from '../../../shared/errors/uiError';
 import {ErrorCodes} from '../../../shared/errors/errorCodes';
 import {ErrorFactory} from '../../../shared/errors/errorFactory';
 import {ApiClient} from '../../api/client/apiClient';
-import {TransactionsViewState} from './transactionsViewState';
+import type {TransactionsViewState} from './transactionsViewState';
 
 /*
  * The view model for the transactions view

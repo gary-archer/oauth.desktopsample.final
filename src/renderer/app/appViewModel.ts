@@ -4,7 +4,7 @@ import {ErrorFactory} from '../../shared/errors/errorFactory';
 import {UIError} from '../../shared/errors/uiError';
 import {ApiClient} from '../api/client/apiClient';
 import {IpcRendererEvents} from '../ipcRendererEvents';
-import {OAuthClient} from '../oauth/oauthClient';
+import type {OAuthClient} from '../oauth/oauthClient';
 import {OAuthClientImpl} from '../oauth/oauthClientImpl';
 import {ErrorConsoleReporter} from '../views/errors/errorConsoleReporter';
 import {ReloadDataEvent} from '../views/events/reloadDataEvent';

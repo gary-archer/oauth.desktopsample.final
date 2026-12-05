@@ -1,7 +1,7 @@
 import {AuthorizationServiceConfiguration} from '@openid/appauth';
 import EventEmitter from 'node:events';
 import open from 'open';
-import {OAuthConfiguration} from '../configuration/oauthConfiguration';
+import type {OAuthConfiguration} from '../configuration/oauthConfiguration';
 
 /*
  * A class to handle the plumbing of logout redirects via the system browser

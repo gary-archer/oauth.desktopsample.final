@@ -1,5 +1,4 @@
 import {AuthorizationError} from '@openid/appauth';
-import {Response} from 'undici';
 import {ErrorCodes} from './errorCodes';
 import {UIError} from './uiError';
 

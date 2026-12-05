@@ -1,5 +1,5 @@
 import {Requestor} from '@openid/appauth';
-import {fetch, RequestInit} from 'undici';
+import {fetch, type RequestInit} from 'undici';
 import {ErrorFactory} from '../../shared/errors/errorFactory';
 import {HttpProxy} from '../utilities/httpProxy';
 

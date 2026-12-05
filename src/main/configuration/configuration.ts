@@ -1,5 +1,5 @@
-import {AppConfiguration} from './appConfiguration';
-import {OAuthConfiguration} from './oauthConfiguration';
+import type {AppConfiguration} from './appConfiguration';
+import type {OAuthConfiguration} from './oauthConfiguration';
 
 /*
  * A holder for configuration settings

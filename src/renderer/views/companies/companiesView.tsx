@@ -1,15 +1,15 @@
-import {JSX, useEffect, useSyncExternalStore} from 'react';
+import {type JSX, useEffect, useSyncExternalStore} from 'react';
 import {Link, useLocation} from 'react-router';
-import {Company} from '../../../shared/api/company';
-import {GetOptions} from '../../../shared/api/getOptions';
+import type {Company} from '../../../shared/api/company';
+import type {GetOptions} from '../../../shared/api/getOptions';
 import {ErrorCodes} from '../../../shared/errors/errorCodes';
 import {ErrorSummaryView} from '../errors/errorSummaryView';
-import {ErrorSummaryViewProps} from '../errors/errorSummaryViewProps';
+import type {ErrorSummaryViewProps} from '../errors/errorSummaryViewProps';
 import {NavigatedEvent} from '../events/navigatedEvent';
 import {ReloadDataEvent} from '../events/reloadDataEvent';
 import {UIEventNames} from '../events/uiEventNames';
 import {CurrentLocation} from '../utilities/currentLocation';
-import {CompaniesViewProps} from './companiesViewProps';
+import type {CompaniesViewProps} from './companiesViewProps';
 
 /*
  * Render the companies view

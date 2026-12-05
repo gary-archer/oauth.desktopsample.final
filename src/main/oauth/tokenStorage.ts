@@ -1,6 +1,6 @@
 import {safeStorage} from 'electron';
 import Store from 'electron-store';
-import {TokenData} from './tokenData';
+import type {TokenData} from './tokenData';
 
 type TokenStore = Record<string, string>;
 

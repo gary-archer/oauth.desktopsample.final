@@ -1,8 +1,8 @@
 import EventBus from 'js-event-bus';
-import {GetOptions} from '../../../shared/api/getOptions';
+import type {GetOptions} from '../../../shared/api/getOptions';
 import {ErrorFactory} from '../../../shared/errors/errorFactory';
 import {ApiClient} from '../../api/client/apiClient';
-import {UserInfoViewState} from './userInfoViewState';
+import type {UserInfoViewState} from './userInfoViewState';
 
 /*
  * The view model for the user info view
