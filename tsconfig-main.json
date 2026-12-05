@@ -1,10 +1,10 @@
 {
   "compilerOptions": {
     "strict": true,
-    "target": "ES2025",
-    "lib": ["ES2025"],
-    "module": "ES2022",
-    "moduleResolution": "Bundler",
+    "target": "es2025",
+    "lib": ["es2025"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
     "outDir": "dist",
     "sourceMap": true,
     "rootDir": "src",
