@@ -197,6 +197,9 @@ class Main {
             const responseHeaders: Record<string, string | string[]> = {
                 ...details.responseHeaders,
                 'content-security-policy': policy,
+                'referrer-policy': ['no-referrer'],
+                'x-content-type-options': ['nosniff'],
+                'x-frame-options': ['DENY'],
             };
 
             // During development, prevent use of browser caching so that live reload works
