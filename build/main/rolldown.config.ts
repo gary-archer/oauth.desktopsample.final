@@ -1,5 +1,4 @@
 import {builtinModules} from 'module';
-import path from 'node:path';
 import {defineConfig, type RolldownOptions} from 'rolldown';
 import {copyFiles} from '../plugins.js';
 
@@ -30,11 +29,8 @@ const options: RolldownOptions = {
         // Define the chunk name for the main process
         entryFileNames: 'main.bundle.js',
 
-        // Enable source maps and use correct paths to support debugging
+        // Enable source maps for debugging and decompiling exception stack traces
         sourcemap: true,
-        sourcemapPathTransform: (relativeSourcePath: string, sourcemapPath: string) => {
-            return path.resolve(path.dirname(sourcemapPath), relativeSourcePath);
-        },
     },
 
     // Avoid packaging artifacts that rollup or the commonjs plugin may process incorrectly

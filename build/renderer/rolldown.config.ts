@@ -1,6 +1,5 @@
 import tailwind from '@tailwindcss/postcss';
 import cssnano from 'cssnano';
-import path from 'node:path';
 import {defineConfig, type RolldownOptions} from 'rolldown';
 import postcss from 'rollup-plugin-postcss';
 import {copyFiles, finalizeBundles, notifyBrowser} from '../plugins.js';
@@ -46,11 +45,8 @@ const options: RolldownOptions = {
             return 'vendor';
         },
 
-        // Enable source maps and use correct paths to support debugging
+        // Enable source maps for debugging and decompiling exception stack traces
         sourcemap: true,
-        sourcemapPathTransform: (relativeSourcePath: string, sourcemapPath: string) => {
-            return path.resolve(path.dirname(sourcemapPath), relativeSourcePath);
-        },
     },
 
     watch: {
