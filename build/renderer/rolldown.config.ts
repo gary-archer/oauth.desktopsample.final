@@ -70,29 +70,21 @@ const options: RolldownOptions = {
             'index.html',
         ]),
 
+        // Build CSS, and minimize it for production builds
+        postcss({
+            extract: 'app.css',
+            plugins: [
+                tailwind(),
+                ...(isDevelopment ? [] : [cssnano()]),
+            ],
+        }),
+
         ...(isDevelopment ? [
 
-            // Build development CSS
-            postcss({
-                extract: 'app.css',
-                plugins: [
-                    tailwind(),
-                ]
-            }),
-
-            // Implement live reload
+            // Implement live reloading
             notifyBrowser(),
 
         ] : [
-
-            // Build production CSS
-            postcss({
-                extract: 'app.css',
-                plugins: [
-                    tailwind(),
-                    cssnano(),
-                ]
-            }),
 
             // Minimize release bundles and remove source map references from them
             finalizeBundles(),
