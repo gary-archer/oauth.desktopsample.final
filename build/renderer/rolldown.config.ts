@@ -1,8 +1,5 @@
-import tailwind from '@tailwindcss/postcss';
-import cssnano from 'cssnano';
 import {defineConfig, type RolldownOptions} from 'rolldown';
-import postcss from 'rollup-plugin-postcss';
-import {copyFiles, finalizeBundles, notifyBrowser} from '../plugins.js';
+import {buildCss, copyFiles, finalizeBundles, notifyBrowser} from '../plugins.js';
 
 // Set base values and use an environment variable to distinguish between development v production builds
 const isDevelopment = process.env.BUILD === 'debug';
@@ -65,19 +62,13 @@ const options: RolldownOptions = {
 
     plugins: [
 
+        // Build CSS, and minimize it for production builds
+        buildCss(isDevelopment),
+
         // Copy these static files to the output folder when a build completes
         copyFiles(outputFolder, [
             'index.html',
         ]),
-
-        // Build CSS, and minimize it for production builds
-        postcss({
-            extract: 'app.css',
-            plugins: [
-                tailwind(),
-                ...(isDevelopment ? [] : [cssnano()]),
-            ],
-        }),
 
         ...(isDevelopment ? [
 
