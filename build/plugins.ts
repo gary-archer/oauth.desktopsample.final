@@ -25,7 +25,7 @@ export function buildCss(isDevelopment: boolean): Plugin {
                 }
 
                 const result = await postcss(plugins).process(code, { from: id });
-                
+
                 // In development mode, rebuild app.css after changes to JavaScript code that uses tailwind CSS classes
                 if (isDevelopment) {
                     for (const message of result.messages) {
