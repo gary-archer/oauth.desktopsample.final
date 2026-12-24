@@ -61,17 +61,10 @@ export class OAuthServiceImpl implements OAuthService {
             return null;
         }
 
-        // Get the ID token payload
+        // Return the ID token payload to the frontend
         const payloadText = this.tokens.idToken.split('.')[1];
         const payloadJson = Buffer.from(payloadText, 'base64url').toString('utf-8');
         const payload = JSON.parse(payloadJson);
-        if (!payload.delegationId && payload[this.configuration.delegationIdClaimName]) {
-
-            // Return a fixed 'delegationId' field name to the frontend
-            payload.delegationId = payload[this.configuration.delegationIdClaimName];
-            delete payload.delegationIdClaimName;
-        }
-
         return payload;
     }
 

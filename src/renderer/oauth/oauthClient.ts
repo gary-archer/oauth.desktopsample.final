@@ -12,8 +12,8 @@ export interface OAuthClient {
     // Do the login and get ID token claims
     login(): Promise<any>;
 
-    // Get the delegation ID claim
-    getDelegationId(): string;
+    // Get the session ID from the ID token
+    getSessionId(): string;
 
     // Do the logout redirect and process the response
     logout(): Promise<void>;

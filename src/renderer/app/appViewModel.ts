@@ -95,7 +95,7 @@ export class AppViewModel {
 
             // Call the OAuth client to see if there is a session with stored tokens
             await this.oauthClient.getSession();
-            this.sessionId = this.oauthClient.getDelegationId();
+            this.sessionId = this.oauthClient.getSessionId();
 
         } catch (e: any) {
 
@@ -117,7 +117,7 @@ export class AppViewModel {
         try {
 
             await this.oauthClient.login();
-            this.sessionId = this.oauthClient.getDelegationId();
+            this.sessionId = this.oauthClient.getSessionId();
 
         } catch (e: any) {
 
@@ -139,7 +139,7 @@ export class AppViewModel {
         try {
 
             await this.oauthClient.logout();
-            this.sessionId = this.oauthClient.getDelegationId();
+            this.sessionId = this.oauthClient.getSessionId();
 
         } catch (e: any) {
 

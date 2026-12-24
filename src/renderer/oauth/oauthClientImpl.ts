@@ -49,10 +49,11 @@ export class OAuthClientImpl implements OAuthClient {
     }
 
     /*
-     * Return the delegation ID for display as the API session ID
+     * All API requests after a user authenticates use written to API logs with the same session ID
+     * The SPA renders this value for demo purposes, to enable a user to query API logs for their own user session
      */
-    public getDelegationId(): string {
-        return this.idTokenClaims?.delegationId || '';
+    public getSessionId(): string {
+        return this.idTokenClaims?.['delegation_id'] || this.idTokenClaims?.['sid'] || '';
     }
 
     /*

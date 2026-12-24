@@ -20,7 +20,4 @@ export interface OAuthConfiguration {
 
     // Support custom logout behaviour
     customLogoutEndpoint: string;
-
-    // The name of the delegation claim in the ID token
-    delegationIdClaimName: string;
 }
