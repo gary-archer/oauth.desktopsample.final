@@ -15,6 +15,9 @@ export interface OAuthConfiguration {
     // The URL to which we return after a logout
     postLogoutRedirectUri: string;
 
+    // The optional resource parameter
+    resource: string;
+
     // The scopes requested
     scope: string;
 

@@ -47,6 +47,9 @@ export class LoginRequestHandler extends AuthorizationRequestHandler {
             client_id: this.configuration.clientId,
             redirect_uri: this.configuration.redirectUri,
             scope: this.configuration.scope,
+            extras: {
+                resource: this.configuration.resource,
+            },
         };
 
         const authorizationRequest = new AuthorizationRequest(requestJson, new NodeCrypto(), true);
