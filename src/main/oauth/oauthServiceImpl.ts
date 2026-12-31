@@ -4,7 +4,8 @@ import {
     BaseTokenRequestHandler,
     GRANT_TYPE_AUTHORIZATION_CODE,
     GRANT_TYPE_REFRESH_TOKEN,
-    TokenRequest} from '@openid/appauth';
+    TokenRequest,
+    type TokenRequestJson} from '@openid/appauth';
 import EventEmitter from 'node:events';
 import {ErrorCodes} from '../../shared/errors/errorCodes';
 import {ErrorFactory} from '../../shared/errors/errorFactory';
@@ -257,8 +258,8 @@ export class OAuthServiceImpl implements OAuthService {
 
         try {
 
-            // Create the token request including the PKCE code verifier
-            const requestJson = {
+            // Create the token request, including the PKCE code verifier
+            const requestJson: TokenRequestJson = {
                 grant_type: GRANT_TYPE_AUTHORIZATION_CODE,
                 code: result.response!.code,
                 redirect_uri: this.configuration.redirectUri,
@@ -267,6 +268,12 @@ export class OAuthServiceImpl implements OAuthService {
                     code_verifier: result.request.internal!['code_verifier'],
                 },
             };
+
+            // Add the resource parameter if required
+            if (this.configuration.resource) {
+                requestJson.extras!.resource = this.configuration.resource;
+            }
+
             const tokenRequest = new TokenRequest(requestJson);
 
             // Execute the request to swap the code for tokens
