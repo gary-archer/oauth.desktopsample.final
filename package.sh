@@ -91,10 +91,10 @@ if [ "$PLATFORM" == 'LINUX' ]; then
   ./linux/register.sh
 
   #
-  # Enter a password to work around this Electron issue:
+  # # In some cases, you may need to work around this Electron issue:
   # - https://github.com/electron/electron/issues/42510
   #
-  sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+  #sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
 fi
 
 #
