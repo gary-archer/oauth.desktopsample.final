@@ -6,28 +6,36 @@
 
 ## Overview
 
-A cross-platform desktop app, secured using OAuth and OpenID Connect.  
-The app also aims for the best usability and reliability.
+The final cross-platform desktop app, secured with OAuth and OpenID Connect:
+
+- The app uses the AppAuth pattern to implement a code flow with PKCE.
+- The app receives the login response using a private use URI scheme handler.
 
 ## Views
 
-The app is a simple UI with some basic navigation between views, to render fictional investment resources.\
-Its data is returned from an OAuth-secured API that uses claims-based authorization.\
+The desktop app provides basic navigation between views, to render fictional investment resources.  
+Its data is returned from an internet investments API that uses OAuth claims-based authorization.  
 The app uses user attributes from both the OpenID Connect userinfo endpoint and its API. 
 
 ![Desktop App Views](./images/views.jpg)
 
 ## Local Development Quick Start
 
-First ensure that Node.js 26+ is installed.\
-Then build and run the app with the following command:
+### Prerequisites
+
+Your local computer must have the following tools:
+
+- Node.js 26+
+
+### Run the Code
+
+Build and run the app with the following command:
 
 ```bash
 ./start.sh
 ```
 
-The app prompts to run a code flow to authenticate the user.\
-The login runs in the default system browser and the app cannot access the user's credentials:
+Run a login in the system browser so that the app cannot access the user's credentials:  
 
 ![Desktop App Login](./images/login.jpg)
 
@@ -38,27 +46,17 @@ You can sign in using my AWS Cognito test account:
 - Password: GuestPassword1
 ```
 
-The app receives the login response using a private URI scheme redirect URI.\
-Intermediate web pages ensure a user gesture after login / logout, to reliably return responses to the app.\
-After login you can test all lifecycle operations, including token refresh, expiry events and logout.\
-You can then package a platform-specific executable and test the release build behavior:
+You can also package a platform-specific executable and run a release build of the app:
 
 ```bash
 ./package.sh
 ```
 
-## Further Information
-
-* See the [API Journey - Client Side](https://github.com/gary-archer/oauth.blog/tree/master/public/posts/api-journey-client-side.mdx) for further information on the app's behaviour.
-* See blog posts for further details specific to the app, starting in the [Final Desktop Sample Overview](https://github.com/gary-archer/oauth.blog/tree/master/public/posts/final-desktop-sample-overview.mdx).
-
 ## Programming Languages
 
-* The app uses the Electron framework with TypeScript code and its views use React.
+- The app uses Electron with TypeScript, and views use React.
 
-## Infrastructure
+## Further Information
 
-* The [AppAuth-JS](https://github.com/openid/AppAuth-JS/blob/master/README.md) library implements the code flow with PKCE.
-* The desktop app can integrate with Kubernetes or Serverless APIs.
-* AWS Cognito is the default authorization server for the desktop app and APIs.
-* Electron SafeStorage stores tokens securely, with encryption isolated from other apps and users.
+- The [Final Desktop App](https://github.com/gary-archer/oauth.blog/tree/master/public/posts/final-desktop-sample-overview.mdx) post explains the setup and OAuth integration.  
+- The [API Journey - Client Side](https://github.com/gary-archer/oauth.blog/tree/master/public/posts/api-journey-client-side.mdx) post provides details on reliability behaviors.
