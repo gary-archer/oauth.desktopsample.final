@@ -189,13 +189,13 @@ export class OAuthServiceImpl implements OAuthService {
 
     /*
      * This method is for testing only, to make the access token fail and act like it has expired
-     * The corrupted access token will be sent to the API but rejected when introspected
+     * The corrupted access token will be sent to the API but rejected
      */
     public expireAccessToken(): void {
 
         if (this.tokens && this.tokens.accessToken) {
 
-            this.tokens.accessToken = `${this.tokens.accessToken}x`;
+            this.tokens.accessToken = `x${this.tokens.accessToken}`;
             this.tokenStorage?.save(this.tokens);
         }
     }
@@ -208,8 +208,8 @@ export class OAuthServiceImpl implements OAuthService {
 
         if (this.tokens && this.tokens.refreshToken) {
 
-            this.tokens.accessToken = `${this.tokens.accessToken}x`;
-            this.tokens.refreshToken = `${this.tokens.refreshToken}x`;
+            this.tokens.accessToken = `x${this.tokens.accessToken}`;
+            this.tokens.refreshToken = `x${this.tokens.refreshToken}`;
             this.tokenStorage?.save(this.tokens);
         }
     }
