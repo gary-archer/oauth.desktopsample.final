@@ -56,7 +56,14 @@ You can also package a platform-specific executable and run a release build of t
 
 - The app uses Electron with TypeScript, and views use React.
 
+## Cloud Infrastructure
+
+AWS S3 and Cloudfront provide HTTPS internet URLs for the following app resources:
+
+- An external web page for the login redirect URI, for reliable response handling and password autofill.
+- An external web page for the post logout redirect URI, for reliable response handling.
+
 ## Further Information
 
-- The [Final Desktop App](https://github.com/gary-archer/oauth.blog/tree/master/public/posts/final-desktop-sample-overview.mdx) post explains the setup and OAuth integration.  
+- The [Final Desktop App](https://github.com/gary-archer/oauth.blog/tree/master/public/posts/final-desktop-sample-overview.mdx) posts explain the setup and OAuth integration.  
 - The [API Journey - Client Side](https://github.com/gary-archer/oauth.blog/tree/master/public/posts/api-journey-client-side.mdx) post provides details on reliability behaviors.
